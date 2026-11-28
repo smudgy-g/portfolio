@@ -1,31 +1,40 @@
-Colonia Technologies Gmbh:
-    date: '2024 - present'
-    position: Full-stack Developer
+colonia-lead:
+    date: 'Jan 2026 – Dec 2026'
+    position: Lead Developer (Full Stack)
+    company: Colonia Technologies GmbH (checkandrent.com) · Berlin
     summary: >
-        Primary developer on Germany's largest online platform for transforming trucks and semi-trailers into a sharing fleet — taking pitches and requirements from stakeholders through to scoping, architecture, and full-stack delivery, end to end.
+        Germany's largest online platform for renting, leasing and buying trucks and semi-trailers.
+        Own architecture, delivery, deployment, hosting, security and GDPR compliance as sole engineer,
+        reporting to the co-founder for product, on a codebase a team used to maintain.
     responsibilities:
-    - Act as the platform's sole engineer, translating stakeholder pitches into scoped, shipped solutions — owning every technical decision from architecture to implementation, with no team to defer to.
-    - Designed and delivered the platform's billing system from scratch — automated monthly billing runs, invoice generation, and lead-deduplication logic to keep distribution fair across suppliers — replacing manual finance operations entirely.
-    - Currently scoping and building an improved lead-qualification system to raise match quality for companies on the platform, from requirements through implementation.
-    - Owned the platform's search and filtering architecture end-to-end, including PostGIS-based spatial querying, materially improving vehicle discovery accuracy and performance.
-    - Built the supplier/vendor listing workflow that removed friction from vehicle uploads, directly driving growth in public listings.
-    - Improved organic acquisition by introducing structured data (JSON-LD) across key pages.
-    - Maintain the platform's frontend in Vue.js with Storybook, keeping the codebase modular as sole owner of the code quality bar.
+        - Built the lead pipeline with automated validation (Twilio, email DNS, Google address, company register), scoring and qualification. Monthly leads rose from ~210 (H2 2025) to ~1,690 (Sep–Oct 2026), an 8× increase.
+        - Added a Meta Instant Form ingest API, an authenticated partner API, first-party channel attribution and offline conversion tracking for Google, Meta and TikTok. Integrated partners including DKV, AS24, UTA/Edenred, Allane, Levy and HubSpot.
+        - Launched leasing and sale business lines (public pages, search, inquiry flows, supplier-portal tools). Leasing reached ~1,400 leads a month within three months and now brings in ~80% of all leads.
+        - 'Built a billing system from scratch: portal, invoices, credit notes, monthly runs and flexible contract models. Integrated Agicap and sevDesk. Invoiced €112k net across 148 invoices to 36 supplier companies.'
+        - Designed an AI software factory (TypeScript, Mastra) taking a GitHub issue to a reviewed, tested draft pull request through sandboxed agents, CI, independent AI review and black-box UAT. Weekly merged PRs rose from ~9 to ~15.
+        - Grew live listings 51% (179 to 270) with new products and supplier tools such as batch image upload and autosave. Built AI-assisted lead qualification for suppliers.
+        - 'Modernised the platform: Nuxt 3 to 4, npm to pnpm, Vitest 4 with zero dependency-audit issues, 110+ database migrations, and shared Resend email templates and a single zod-based form stack.'
+        - Hardened security and GDPR compliance with CSRF protection, zod validation at trust boundaries, bot protection, cookieless PostHog analytics and consent-gated conversion tracking.
+        - Rebuilt the SEO architecture (canonical search routes, JSON-LD, sitemaps) and cut paid Google Maps and company-lookup API calls through caching and server-side content queries.
 
-Independent Projects:
-    date: '2022 - 2024'
-    position: Developer
-    summary: Built full-stack web projects independently to deepen my skills beyond the bootcamp curriculum.
+colonia-fullstack:
+    date: 'Mar 2024 – Dec 2025'
+    position: Full Stack Developer
+    company: Colonia Technologies GmbH (checkandrent.com) · Berlin
+    summary:
     responsibilities:
-        - Scaffolded a Next.js rebuild for the Oxmose record label from provided designs and set up its Sanity.io CMS, then worked alongside a senior developer who completed and polished the build.
-        - Designed and built a Next.js website with a Sanity.io CMS for a Berlin-based non-profit, as a self-directed MVP.
-        - Translated designs into responsive, accessible interfaces using React.js and Next.js.
+        - Redesigned vehicle search and filtering for more accurate, faster results, adding PostGIS distance and spatial queries.
+        - Built supplier features that made listing uploads and management easier, which increased public listings.
+        - Developed Vue/Nuxt interfaces documented in Storybook, and a PostgreSQL/Supabase backend with Deno edge functions.
+        - Created a server error-handling module that adds debugging context and maps errors to clear user messages. Monitored Sentry to fix errors before users reported them.
 
-Soho House & Co and Montraw:
-    date: '2017 - 2023'
-    position: Bar Manager
-    summary: >
-        Managed the complete operation of bars, encompassing staff leadership & training, stock control, and
-        financial tracking through custom solutions. Built strong client and vendor relationships, contributing to
-        efficient operations.
+freelance:
+    date: '2022 – 2024'
+    position: Freelance Web Developer
+    company: Self-employed
+    summary:
     responsibilities:
+        - Delivered responsive sites and apps in React and Next.js for multiple clients, from first consultation to deployment.
+        - Set up CMS platforms around each client's workflow to cut time spent managing content. Worked with a senior developer to modernise the digital presence of Oxmose, an independent record label.
+        - Built the Node.js REST API for Lendify, a mobile lending MVP, including authentication, the PostgreSQL schema, user chat and geolocation services.
+        - 'Delivered Kiosk Inventory, a hospitality inventory MVP bringing ordering into one place: wireframes, user flows, a React/TypeScript frontend and a Koa/PostgreSQL API.'

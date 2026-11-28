@@ -2,7 +2,7 @@ AFL Match Prediction System:
     technologies:
         - Python
     date: '2025'
-    url: no url yet
+    url: https://github.com/smudgy-g/afl-predict
     description: >
         A Python-based AFL match prediction tool built for fun and learning. Scraped match data from multiple sources and applied the Elo ranking system to generate probabilistic forecasts for upcoming games.
 
@@ -12,6 +12,41 @@ Graffiti:
         - React
         - PostgreSQL
     date: '2025'
-    url: no url yet
+    url: https://github.com/smudgy-g/graffiti
     description: >
         A real-time collaborative canvas where multiple users can draw simultaneously via WebSockets. Built a React frontend backed by a Python/Flask server, with PostgreSQL handling persistent drawing storage and user management.
+
+Flowline:
+    technologies:
+        - TypeScript
+        - Docker
+        - Node
+    date: '2026'
+    url: https://github.com/smudgy-g/flowline
+    description: >
+        A software factory that turns a work item into a reviewed, acceptance-tested change: an agreed plan, a coding agent,
+        project checks, cold review, human approval and black-box acceptance. Each work item runs in its own Docker Sandbox
+        microVM, and a board shows every stage and human gate.
+
+Stitchery:
+    technologies:
+        - SvelteKit
+        - Python
+        - PostgreSQL
+        - Docker
+    date: '2026'
+    url: https://github.com/smudgy-g/stitchery
+    description: >
+        Turns a picture into an embroidery file for your sewing machine, previews the stitches and lists the threads to use.
+        Accounts and saved designs on Neon, deployed as a Docker image via GitHub Actions to a Droplet behind Caddy.
+
+Lire:
+    technologies:
+        - SvelteKit
+        - JavaScript
+        - Vercel
+    date: '2026'
+    url: https://github.com/smudgy-g/lire
+    description: >
+        Read French or Spanish stories and real articles with tap-to-translate words, CEFR level highlighting, audio and
+        spaced-repetition flashcards. Built on open lexicons (Lexique, FLELex, ELELex) with lookups cached on Vercel's CDN.

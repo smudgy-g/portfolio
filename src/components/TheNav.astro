@@ -4,34 +4,71 @@ import Link from './Link.astro';
 import Logo from './Logo.astro';
 ---
 
-<header class="w-full fixed top-0 left-0 right-0 z-100 bg-c-black/90">
-    <nav
-        class="flex gap-0.5 px-4 py-2 justify-between items-start max-w-6xl mx-auto md:px-6"
-    >
-        <div>
-            <Logo />
-        </div>
-        <div class="flex gap-8 md:gap-12 lg:gap-32">
-            <ul class="text-sm">
-                {
-                    links.map(({ label, to }) => (
-                        <li>
-                            <Link to={to} label={label} />
-                        </li>
-                    ))
-                }
-            </ul>
-            <ul class="md:flex gap-2 text-sm text-white space-y-3">
-                {
-                    socials.map(({ icon: Icon, to, target }) => (
-                        <li class="hover:text-highlight transition-colors duration-400">
-                            <a href={to} target={target}>
-                                <Icon class="size-6" />
-                            </a>
-                        </li>
-                    ))
-                }
-            </ul>
-        </div>
+<header
+    class="fixed inset-x-0 top-0 z-100 bg-c-black/80 backdrop-blur-md"
+>
+    <nav class="wrap flex items-center justify-between py-4">
+        <Logo />
+        <ul class="hidden gap-10 text-2xl font-medium tracking-[-0.04em] text-c-white md:flex">
+            {
+                links.map(({ label, to }) => (
+                    <li>
+                        <Link to={to} label={label} />
+                    </li>
+                ))
+            }
+        </ul>
+        <button
+            popovertarget="mobile-menu"
+            aria-label="Menu"
+            class="text-c-white md:hidden"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
     </nav>
 </header>
+
+<!-- Native popover: opens/closes without JS, Esc closes it -->
+<div
+    id="mobile-menu"
+    popover
+    class="fixed inset-0 m-0 size-full max-h-none max-w-none flex-col bg-c-black px-4 py-4 text-c-white [&:popover-open]:flex"
+>
+    <div class="flex items-center justify-between">
+        <Logo />
+        <button
+            popovertarget="mobile-menu"
+            popovertargetaction="hide"
+            aria-label="Close menu"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+    </div>
+
+    <ul class="mt-16 space-y-1">
+        {
+            links.map(({ label, to }) => (
+                <li>
+                    <a
+                        href={to}
+                        class="text-5xl font-semibold capitalize tracking-[-0.05em] transition-opacity hover:opacity-60"
+                    >
+                        {label}
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
+
+    <ul class="mt-auto flex gap-6 border-t border-c-white/10 pt-6">
+        {
+            socials.map(({ icon: Icon, to, target, label }) => (
+                <li class="transition-opacity hover:opacity-60">
+                    <a href={to} target={target} aria-label={label}>
+                        <Icon class="size-6" />
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
+</div>

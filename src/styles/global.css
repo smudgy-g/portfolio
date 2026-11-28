@@ -1,62 +1,58 @@
-@import url('https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap');
 @import 'tailwindcss';
 
 @theme {
     --font-*: initial;
     --font-sans: 'Inter', sans-serif;
-    --font-display: 'Abhaya Libre', serif;
+    --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-    --color-c-white: #faf0e6;
-    --color-c-black: #0f0f0f;
+    --color-c-white: #ecebe4;
+    --color-c-black: #121212;
     --color-highlight: #169976;
 }
 
 @layer base {
     html {
-        @apply bg-c-black text-gray-300;
-    }
-    body {
-        font-family: 'Inter';
+        @apply bg-c-black text-c-white/70 font-sans antialiased;
     }
 
     h1,
     h2,
     h3 {
-        @apply font-display font-bold;
+        @apply font-semibold text-c-white tracking-[-0.05em] leading-[0.95];
     }
 
     h1 {
-        @apply text-7xl md:text-8xl;
+        @apply text-6xl md:text-8xl;
     }
 
     h2 {
-        @apply text-5xl md:text-6xl text-[#EEEEEE];
+        @apply text-3xl md:text-4xl;
     }
 
-    label {
-        @apply text-sm text-slate-600 mb-1;
-    }
-
-    input,
-    textarea {
-        @apply w-full mt-1 rounded-md border-1 border-stone-600 invalid:border-red-800 placeholder:text-stone-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-75 px-3 py-2.5 text-sm;
+    ::selection {
+        @apply bg-c-white text-c-black;
     }
 }
 
 @layer utilities {
-    /* .nav-link {
-        @apply bg-background rounded-full py-2 px-2.5 hover:bg-primary hover:text-inverted;
+    /* small mono label, e.g. (studio), YEAR */
+    .label {
+        @apply font-mono text-[11px] uppercase tracking-widest text-c-white/40;
     }
 
-    .nav-social-link {
-        @apply bg-background rounded-full flex items-center justify-center size-10 hover:bg-primary hover:text-inverted;
+    /* page-width container */
+    .wrap {
+        @apply mx-auto max-w-6xl px-4 md:px-8;
     }
 
-    .button {
-        @apply rounded-md font-medium inline-flex items-center justify-center w-fit disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 px-6 py-2.5 text-sm text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+    /* heading left, content right */
+    .section {
+        @apply grid gap-6 py-12 md:grid-cols-2 md:py-20;
     }
 
-    .expanded {
-        @apply h-full opacity-100;
-    } */
+    /* list item separated by hairlines */
+    .row {
+        @apply border-t border-c-white/10 py-6 last:border-b;
+    }
 }

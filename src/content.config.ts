@@ -6,18 +6,9 @@ const jobs = defineCollection({
     schema: z.object({
         date: z.string(),
         position: z.string(),
-        summary: z.string(),
+        company: z.string(),
+        summary: z.string().nullable(),
         responsibilities: z.array(z.string()).nullable(),
-    }),
-});
-
-const projects = defineCollection({
-    loader: file('src/content/projects.yaml'),
-    schema: z.object({
-        position: z.string(),
-        date: z.string(),
-        url: z.string(),
-        description: z.string(),
     }),
 });
 
@@ -41,4 +32,4 @@ const books = defineCollection({
         isbn: z.string(),
     }),
 });
-export const collections = { jobs, projects, sideProjects, books };
+export const collections = { jobs, sideProjects, books };

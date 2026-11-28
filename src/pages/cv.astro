@@ -1,82 +1,84 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import { skills } from '../constants';
 
-const projects: CollectionEntry<'projects'>[] = await getCollection('projects');
-const jobs: CollectionEntry<'jobs'>[] = await getCollection('jobs');
+const jobs = await getCollection('jobs');
+
+
+const education = [
+    { date: '2023', title: 'Software Engineering Immersive', place: 'Codeworks, Berlin' },
+    { date: '2022', title: 'Python Programming', place: 'ZTM / Udemy, Berlin' },
+];
 ---
 
-<Layout title="cv">
-    <div class="py-8 md:py-12">
-        <div
-            class="px-4 sm:px-24 md:px-6 max-w-4xl mx-auto md:max-w-3xl md:pr-24"
-        >
-            <div>
-                <h2 class="">work experience</h2>
-            </div>
-            <div class="mt-6 space-y-3 lg:mx-auto">
-                <section>
-                    <div class="grid gap-10 mt-6">
-                        {
-                            jobs.map(({ data, id }) => (
-                                <div class="flex flex-col md:flex-row gap-2 md:gap-8">
-                                    <div class="shrink-0 min-w-28">
-                                        <span class="text-stone-400 leading-8">
-                                            {data.date}
-                                        </span>
-                                    </div>
-                                    <div class="space-y-1">
-                                        <p class="text-base/8 text-balance">
-                                            <span class="font-medium">
-                                                {data.position}{' '}
-                                            </span>
-                                            at
-                                            <span class="">{id}</span>
-                                        </p>
-                                        <p class="">{data.summary}</p>
-                                        <ul class="list-disc ml-8 mt-4">
-                                            {data.responsibilities?.map(
-                                                (item: string) => (
-                                                    <li class="">{item}</li>
-                                                )
-                                            )}
-                                        </ul>
-                                    </div>
-                                </div>
-                            ))
-                        }
-                    </div>
-                </section>
+<Layout title="CV">
+    <section class="section">
+        <h2>Summary</h2>
+        <p class="text-lg leading-snug text-c-white">
+            Full stack engineer who has run the whole engineering function of a
+            growing marketplace on my own: architecture, product delivery,
+            infrastructure, security and GDPR. Turn business goals into
+            technical roadmaps and own features from first conversation to
+            production. Work well with non-technical founders and stakeholders.
+            In 2026 shipped ~330 pull requests, built a billing system that has
+            invoiced €112k, and built the lead pipeline behind an 8× rise in
+            monthly leads.
+        </p>
+    </section>
 
-                <section>
-                    <div class="w-full text-left">
-                        <h2 class="">projects</h2>
+    <section class="section">
+        <h2>Experience</h2>
+        <div>
+            {
+                jobs.map(({ data }) => (
+                    <div class="row space-y-2">
+                        <p class="label">{data.date}</p>
+                        <p class="font-medium text-c-white">{data.position}</p>
+                        <p class="text-sm">{data.company}</p>
+                        {data.summary && <p>{data.summary}</p>}
+                        <ul class="ml-5 list-disc space-y-1 pt-2">
+                            {data.responsibilities?.map((item) => (
+                                <li>{item}</li>
+                            ))}
+                        </ul>
                     </div>
-                    <div class="grid gap-10 mt-6">
-                        {
-                            projects.map(({ data, id }) => (
-                                <div class="flex flex-col md:flex-row gap-2 md:gap-8">
-                                    <div class="shrink-0 min-w-28">
-                                        <span class="text-stone-400 leading-8">
-                                            {data.date}
-                                        </span>
-                                    </div>
-                                    <div class="space-y-2">
-                                        <p class="text-base/8 text-balance">
-                                            <span class="font-medium">
-                                                {data.position}{' '}
-                                            </span>
-                                            at
-                                            <span class="">{id}</span>
-                                        </p>
-                                        <p class="">{data.description}</p>
-                                    </div>
-                                </div>
-                            ))
-                        }
-                    </div>
-                </section>
-            </div>
+                ))
+            }
         </div>
-    </div></Layout
->
+    </section>
+
+    <section class="section">
+        <h2>Skills</h2>
+        <div>
+            {
+                Object.entries(skills).map(([group, items]) => (
+                    <div class="row space-y-1">
+                        <p class="label">({group})</p>
+                        <p class="text-c-white">{items}</p>
+                    </div>
+                ))
+            }
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Education</h2>
+        <div>
+            {
+                education.map(({ date, title, place }) => (
+                    <div class="row space-y-1">
+                        <p class="label">{date}</p>
+                        <p class="font-medium text-c-white">{title}</p>
+                        <p class="text-sm">{place}</p>
+                    </div>
+                ))
+            }
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Languages</h2>
+        <p class="text-c-white">English (Native) · French (A2)</p>
+    </section>
+</Layout>

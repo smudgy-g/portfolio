@@ -1,5 +1,26 @@
 [
     {
+        "id": "9780553573411",
+        "title": "Royal Assassin",
+        "author": "Robin Hobb",
+        "published_date": 1996,
+        "isbn": "9780553573411"
+    },
+    {
+        "id": "9780553575637",
+        "title": "Ship of Magic",
+        "author": "Robin Hobb",
+        "published_date": 1998,
+        "isbn": "9780553575637"
+    },
+    {
+        "id": "9780593132982",
+        "title": "Quichotte",
+        "author": "Salman Rushdie",
+        "published_date": 2019,
+        "isbn": "9780593132982"
+    },
+    {
         "id": "9780553392425",
         "title": "Fool's Assassin",
         "author": "Robin Hobb",

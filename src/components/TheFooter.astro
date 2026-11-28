@@ -1,34 +1,42 @@
 ---
 import { links, socials } from '../constants';
-import Logo from './Logo.astro';
 ---
 
-<footer class="w-full px-8 py-6 border-t border-c-white/30">
-    <div class="flex flex-col items-center gap-y-4 max-w-4xl mx-auto">
-        <ul class="flex justify-evenly text-sm w-full">
+<footer class="wrap border-t border-c-white/10 pt-12 pb-8">
+    <div class="grid gap-12 md:grid-cols-2">
+        <ul>
             {
                 links.map(({ label, to }) => (
                     <li>
-                        <a href={to} class="group relative inline-block">
-                            <span>{label}</span>
-                            <span class="absolute bottom-0 left-0 h-0.5 w-0 bg-highlight transition-all duration-300 group-hover:w-full" />
-                        </a>
-                    </li>
-                ))
-            }
-        </ul>
-        <ul class="flex gap-2 text-sm text-white space-x-3">
-            {
-                socials.map(({ icon: Icon, to, target }) => (
-                    <li class="hover:text-highlight transition-colors duration-400">
-                        <a href={to} target={target}>
-                            <Icon class="size-4" />
+                        <a
+                            href={to}
+                            class="text-4xl font-semibold capitalize tracking-[-0.05em] text-c-white transition-opacity hover:opacity-60 md:text-5xl"
+                        >
+                            {label}
                         </a>
                     </li>
                 ))
             }
         </ul>
 
-        <p class="text-xs">© Adam Griffiths 2025. All right reserved.</p>
+        <div class="space-y-3 text-sm">
+            <p class="label">(Elsewhere)</p>
+            <ul class="flex gap-4 text-c-white">
+                {
+                    socials.map(({ icon: Icon, to, target, label }) => (
+                        <li class="transition-opacity hover:opacity-60">
+                            <a href={to} target={target} aria-label={label}>
+                                <Icon class="size-5" />
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="mt-24 flex justify-between text-xs">
+        <a href="#" class="text-c-white">Back to top ↑</a>
+        <p>© {new Date().getFullYear()} Adam Griffiths</p>
     </div>
 </footer>

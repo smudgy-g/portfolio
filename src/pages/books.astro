@@ -6,38 +6,30 @@ const books: CollectionEntry<'books'>[] = await getCollection('books');
 ---
 
 <Layout title="books">
-    <div class="py-8 md:py-12">
-        <div
-            class="px-4 sm:px-24 md:px-6 max-w-4xl mx-auto md:max-w-3xl md:pr-24"
-        >
-            <div class="mt-6 space-y-3 lg:mx-auto">
-                <div class="grid gap-8 grid-cols-2 md:grid-cols-3 mt-6 text-sm">
-                    {
-                        books.map(({ data }) => (
-                            <div class="flex flex-col space-y-2">
-                                <div>
-                                    <img
-                                        src={`https://covers.openlibrary.org/b/isbn/${data.isbn}-M.jpg`}
-                                        alt={data.title}
-                                        class="object-cover h-40 w-auto"
-                                    />
-                                </div>
-                                <div>
-                                    <p class="font-medium text-balance">
-                                        {data.title}{' '}
-                                        <span class="font-light">
-                                            ({data.published_date})
-                                        </span>
-                                    </p>
-                                    <p class="text-stone-400">{data.author}</p>
-                                </div>
-
-                                <p class="text-xs font-light">{data.isbn}</p>
-                            </div>
-                        ))
-                    }
+    <div class="grid grid-cols-2 gap-x-6 gap-y-12 py-12 text-sm md:grid-cols-4 md:py-20">
+        {
+            books.map(({ data }) => (
+                <div class="space-y-3">
+                    <div class="relative grid aspect-[2/3] w-full place-items-center bg-c-white/5 text-c-white/50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-2/5 h-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
+                        {/* default=false makes Open Library 404 when it has no cover, so onerror drops the img and the placeholder shows */}
+                        <img
+                            src={`https://covers.openlibrary.org/b/isbn/${data.isbn}-M.jpg?default=false`}
+                            alt={data.title}
+                            loading="lazy"
+                            onerror="this.remove()"
+                            class="absolute inset-0 size-full object-cover grayscale transition hover:grayscale-0"
+                        />
+                    </div>
+                    <div>
+                        <p class="font-medium text-balance text-c-white">
+                            {data.title}
+                        </p>
+                        <p>{data.author}</p>
+                        <p class="label mt-1">{data.published_date}</p>
+                    </div>
                 </div>
-            </div>
-        </div>
+            ))
+        }
     </div>
 </Layout>

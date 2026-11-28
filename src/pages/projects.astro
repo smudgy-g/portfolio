@@ -1,43 +1,35 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 
-const sideProjects: CollectionEntry<'sideProjects'>[] =
-    await getCollection('sideProjects');
+const sideProjects = (await getCollection('sideProjects')).sort((a, b) =>
+    b.data.date.localeCompare(a.data.date)
+);
 ---
 
 <Layout title="projects">
-    <div class="py-8 md:py-12">
-        <div
-            class="px-4 sm:px-24 md:px-6 max-w-4xl mx-auto md:max-w-3xl md:pr-24"
-        >
-            <div class="mt-6 space-y-3 lg:mx-auto">
-                <div class="grid gap-10 mt-6">
-                    {
-                        sideProjects.map(({ data, id }) => (
-                            <div class="flex flex-col md:flex-row gap-2 md:gap-8">
-                                <div class="shrink-0 min-w-28">
-                                    <span class="text-stone-400 leading-8">
-                                        {data.date}
-                                    </span>
-                                </div>
-                                <div class="space-y-2">
-                                    <p class="font-medium text-base/8 text-balance">
-                                        {id}
-                                    </p>
-                                    <ul class="flex gap-2 text-stone-400">
-                                        {data.technologies.map((item) => (
-                                            <li class="italic">{item}</li>
-                                        ))}
-                                    </ul>
-
-                                    <p class="">{data.description}</p>
-                                </div>
-                            </div>
-                        ))
-                    }
+    <div class="py-12 md:py-20">
+        {
+            sideProjects.map(({ data, id }) => (
+                <div class="row grid gap-2 md:grid-cols-2 md:gap-6">
+                    <div>
+                        <p class="label">{data.date}</p>
+                        <h3 class="mt-2 text-2xl">
+                            {data.url.startsWith('http') ? (
+                                <a href={data.url} target="_blank" class="transition-opacity hover:opacity-60">
+                                    {id} ↗
+                                </a>
+                            ) : (
+                                id
+                            )}
+                        </h3>
+                    </div>
+                    <div class="space-y-2">
+                        <p>{data.description}</p>
+                        <p class="label">{data.technologies.join(' · ')}</p>
+                    </div>
                 </div>
-            </div>
-        </div>
+            ))
+        }
     </div>
 </Layout>

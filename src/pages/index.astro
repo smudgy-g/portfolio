@@ -1,116 +1,76 @@
 ---
 import Link from '../components/Link.astro';
 import Layout from '../layouts/Layout.astro';
+import { skills } from '../constants';
+
 ---
 
 <Layout>
-    <div
-        slot="head"
-        class="py-12 bg-[image-set(url('dots-circle.webp'), url('dots-circle.png'))] bg-no-repeat bg-[auto_300px] bg-[right_-20%_top_30%] md:bg-[auto_350px] md:bg-[right_30%_bottom] lg:bg-[right_30%_bottom]"
-    >
-        <div class="mx-auto max-w-4xl px-4 md:px-6">
-            <div class="">
-                <h1 class="font-semibold">Adam Griffiths</h1>
-                <h2 class="text-3xl -mt-4 font-sans font-medium">
-                    software Developer
-                </h2>
+    <div slot="head">
+        <p class="text-sm">• (Full stack engineer)</p>
+        <h1 class="mt-6">Adam Griffiths</h1>
+        <div class="mt-16 grid gap-6 md:grid-cols-2">
+            <div class="space-y-6 text-sm">
+                <div>
+                    <p class="label">Role</p>
+                    <p class="text-c-white">Full stack engineer</p>
+                </div>
+                <div>
+                    <p class="label">Currently</p>
+                    <p class="text-c-white">Building agent tooling</p>
+                </div>
             </div>
-            <p class="mt-4 ml-12 text-sm max-w-sm">
-                I am a full stack developer at <Link
-                    label="Colonia Technologies"
-                    to="https://checkandrent.com"
-                />, working on building Germany's largest truck sharing
-                marketplace. Previously, I was a freelance web developer and a
-                bar manager in Berlin.
+            <p class="text-lg leading-snug text-c-white md:text-xl">
+                I build web products end to end, and lately the tools that let
+                AI agents help build them too. Before code, I ran bars in
+                Berlin, which turns out to be decent training for production
+                incidents.
             </p>
         </div>
     </div>
 
-    <div class="py-8 md:py-12">
-        <div
-            class="px-4 sm:px-24 md:px-6 max-w-4xl mx-auto md:max-w-3xl md:pr-24"
-        >
-            <div>
-                <h2>about</h2>
-            </div>
-            <div class="mt-6 space-y-3 md:pl-40 lg:mx-auto text-sm">
-                <p>
-                    I'm Adam, a developer who thrives on the challenge of
-                    building for the web. My passion for code started long ago,
-                    tinkering with Visual Basic and Python in high school and
-                    devouring my dad's old programming books.
-                </p>
-                <p>
-                    While my path initially led me into the world of gastronomy,
-                    I eventually made the switch to pursue my true calling. It
-                    was a leap of faith that ignited a fire in me, pushing me to
-                    relentlessly learn and grow, one project at a time.
-                </p>
-
-                <p>
-                    I see the web as my playground, where code and creativity
-                    meet to build experiences. Whether I'm bringing interfaces
-                    to life with React and Next.js, styling them with Tailwind
-                    CSS, or managing backend services with Node.js, every line
-                    of code feels like sculpting art.
-                </p>
-
-                <p>
-                    For me, no bug is too stubborn and no feature too
-                    ambitious—just puzzles waiting to be solved. Each day brings
-                    a new challenge, and I dive into it with curiosity and
-                    passion, constantly learning, growing, and coding my way
-                    towards becoming the best version of myself.
-                </p>
-            </div>
+    <section class="section">
+        <h2>About</h2>
+        <div class="space-y-4">
+            <p>
+                I'm Adam. I started out poking at Visual Basic and Python in
+                high school, working through my dad's old programming books.
+                Then I took a long detour behind the bar, where I learned more
+                about stakeholders than any tech book has taught me.
+            </p>
+            <p>
+                Most recently I was the only engineer at a Berlin truck rental
+                marketplace, so I got to own everything: architecture,
+                billing, lead pipelines, search, security and GDPR. Nobody to
+                blame for the database schema but me.
+            </p>
+            <p>
+                These days I'm into agent tooling for small teams: what it
+                takes to let AI agents do real work on a real codebase without
+                anyone losing sleep. <Link label="Flowline" to="https://github.com/smudgy-g/flowline" />
+                is where I'm working that out: sandboxes, cold reviews, and a
+                human with their hand on the off switch.
+            </p>
+            <p>
+                I like startups, founders who know what they want (or are happy
+                to work it out together), and problems that look boring from the
+                outside. If that sounds like you, say hi on
+                <Link label="LinkedIn" to="https://www.linkedin.com/in/adam-james-griffiths/" />.
+            </p>
         </div>
-    </div>
+    </section>
 
-    <div class="py-8 md:py-12">
-        <div
-            class="px-4 sm:px-24 md:px-0 max-w-4xl mx-auto md:max-w-3xl md:pr-24"
-        >
-            <div>
-                <h2 class="">skills</h2>
-            </div>
-            <div
-                class="mt-6 space-y-3 flex gap-3 justify-between md:pl-40 lg:mx-auto"
-            >
-                <div>
-                    <p class="text-base/8 font-medium text-stone-400">
-                        languages
-                    </p>
-                    <ul class="text-sm">
-                        <li>Javascript</li>
-                        <li>Typescript</li>
-                        <li>Python</li>
-                        <li>C# (in progress)</li>
-                        <li>HTML</li>
-                        <li>CSS</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <p class="text-base/8 font-medium text-stone-400">
-                        frameworks
-                    </p>
-                    <ul class="text-sm">
-                        <li>Node</li>
-                        <li>Vue & Nuxt</li>
-                        <li>Flask</li>
-                        <li>.NET (in progress)</li>
-                        <li>React & Next.js</li>
-                    </ul>
-                </div>
-                <div>
-                    <p class="text-base/8 font-medium text-stone-400">tools</p>
-                    <ul class="text-sm">
-                        <li>Supabase</li>
-                        <li>Git & Github</li>
-                        <li>LLM Agents</li>
-                    </ul>
-                </div>
-            </div>
+    <section class="section">
+        <h2>Skills</h2>
+        <div>
+            {
+                Object.entries(skills).map(([group, items]) => (
+                    <div class="row grid grid-cols-3 gap-4">
+                        <p class="label pt-1">({group})</p>
+                        <p class="col-span-2 text-c-white">{items}</p>
+                    </div>
+                ))
+            }
         </div>
-    </div>
+    </section>
 </Layout>
